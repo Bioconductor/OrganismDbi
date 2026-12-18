@@ -398,6 +398,11 @@ makeOrganismDbFromBiomart <- function(biomart="ENSEMBL_MART_ENSEMBL",
                                       keytype="ENSEMBL",
                                       orgdb = NA)
 {
+    .Deprecated(msg=wmsg(
+        "makeOrganismDbFromBiomart() is deprecated and will be removed ",
+        "in a future release of OrganismDbi. Please build a TxDb by other ",
+        "means (e.g. txdbmaker::makeTxDbFromGFF() or a TxDb obtained from ",
+        "AnnotationHub) and pass it to makeOrganismDbFromTxDb()."))
     if (!requireNamespace("txdbmaker", quietly=TRUE))
         stop("Could not load package txdbmaker. Is it installed?\n\n  ",
              wmsg("Note that the makeOrganismDbFromBiomart() function ",

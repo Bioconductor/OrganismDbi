@@ -40,7 +40,7 @@ makeOrganismDbFromUCSC(
   \code{makeOrganismDbFromUCSC} is a convenience function that feeds
   data from the UCSC source to the lower level \code{\link{OrganismDb}}
   function.
-  See \code{?\link{makeOrganismDbFromBiomart}} for a similar function
+  See \code{?\link{makeOrganismDbFromBiomart}} (deprecated) for a similar function
   that feeds data from a BioMart database.
 }
 
@@ -52,7 +52,7 @@ makeOrganismDbFromUCSC(
 
 \seealso{
   \itemize{
-    \item \code{\link{makeOrganismDbFromBiomart}} for convenient ways to make a
+    \item \code{\link{makeOrganismDbFromBiomart}} (deprecated) for making a
           \link{OrganismDb} object from BioMart online resources.
 
     \item \code{\link[rtracklayer]{ucscGenomes}} in the \pkg{rtracklayer}

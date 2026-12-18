@@ -1,3 +1,14 @@
+CHANGES IN VERSION 1.56.1
+------------------------
+
+DEPRECATED AND DEFUNCT
+
+    o (v. 1.56.1) makeOrganismDbFromBiomart() is deprecated and now
+      emits a deprecation warning. Its examples are no longer run, and
+      biomaRt has been removed from Suggests. Build a TxDb by other means
+      and use makeOrganismDbFromTxDb() instead.
+
+
 CHANGES IN VERSION 1.41.1
 ------------------------
 

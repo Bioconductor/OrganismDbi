@@ -5,7 +5,7 @@ Description: The package enables a simple unified interface to several
 	annotation packages each of which has its own schema by taking
 	advantage of the fact that each of these packages implements a
 	select methods.
-Version: 1.56.0
+Version: 1.56.1
 Encoding: UTF-8
 Authors@R: c(
 	person("Marc", "Carlson", role = "aut"),
@@ -21,7 +21,7 @@ Imports: methods, utils, stats, DBI, BiocManager, Biobase, graph, RBGL,
 	S4Vectors, IRanges, GenomicRanges (>= 1.61.1)
 Suggests: txdbmaker, GenomeInfoDbData, Homo.sapiens, Rattus.norvegicus,
         BSgenome.Hsapiens.UCSC.hg19, AnnotationHub, FDb.UCSC.tRNAs,
-        rtracklayer, biomaRt, RUnit, RMariaDB, BiocStyle, knitr
+        rtracklayer, RUnit, RMariaDB, BiocStyle, knitr
 Collate: AllGenerics.R AllClasses.R methods-select.R
         methods-transcripts.R createOrganismPackage.R seqinfo.R
         test_OrganismDbi_package.R

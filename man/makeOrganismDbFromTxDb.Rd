@@ -33,7 +33,7 @@ makeOrganismDbFromTxDb(txdb, keytype=NA, orgdb=NA)
   \code{makeOrganismDbFromTxDb} is a convenience function that processes
   a \code{TxDb} object and pairs it up with GO.db and an appropriate
   \code{OrgDb} object to make a \code{OrganismDb} object.
-  See \code{?\link{makeOrganismDbFromBiomart}} and
+  See \code{?\link{makeOrganismDbFromBiomart}} (deprecated) and
   \code{?\link{makeOrganismDbFromUCSC}} for a similar function that
   feeds data from either a BioMart or UCSC.
 }
@@ -46,7 +46,7 @@ makeOrganismDbFromTxDb(txdb, keytype=NA, orgdb=NA)
 
 \seealso{
   \itemize{
-    \item \code{\link{makeOrganismDbFromBiomart}} for convenient ways to make a
+    \item \code{\link{makeOrganismDbFromBiomart}} (deprecated) for making a
           \link{OrganismDb} object from BioMart online resources.
 
     \item The \link{OrganismDb} class.

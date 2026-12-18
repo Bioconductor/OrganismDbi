@@ -1,11 +1,19 @@
 \name{makeOrganismDbFromBiomart}
 \alias{makeOrganismDbFromBiomart}
+\alias{OrganismDbi-deprecated}
 
 \title{
-  Make a OrganismDb object from annotations available on a
+  (Deprecated) Make a OrganismDb object from annotations available on a
   BioMart database
 }
 \description{
+  \strong{\code{makeOrganismDbFromBiomart} is deprecated} and will be
+  removed in a future release of \pkg{OrganismDbi}. To make an
+  \link{OrganismDb} object, build a \link{TxDb} by other means (e.g.
+  with \code{makeTxDbFromGFF} from the \pkg{txdbmaker} package, or by
+  retrieving one from \pkg{AnnotationHub}) and pass it to
+  \code{\link{makeOrganismDbFromTxDb}}.
+
   The \code{makeOrganismDbFromBiomart} function allows the user
   to make a \link{OrganismDb} object from transcript annotations
   available on a BioMart database.  This object has all the benefits of
@@ -26,7 +34,7 @@ makeOrganismDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
 \arguments{
   \item{biomart}{which BioMart database to use.
     Get the list of all available BioMart databases with the
-    \code{\link[biomaRt]{listMarts}} function from the biomaRt
+    \code{listMarts} function from the biomaRt
     package. See the details section below for a list of BioMart
     databases with compatible transcript annotations.}
   \item{dataset}{which dataset from BioMart. For example:
@@ -103,6 +111,11 @@ makeOrganismDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
 
 \value{A \link{OrganismDb} object.}
 
+\section{Deprecation}{
+  This function is deprecated as of \pkg{OrganismDbi} 1.56.1 and
+  calling it emits a deprecation warning.
+}
+
 \author{
   M. Carlson
 }
@@ -112,15 +125,16 @@ makeOrganismDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",
     \item \code{\link{makeOrganismDbFromUCSC}} for convenient ways to make a
           \link{OrganismDb} object from UCSC online resources.
 
-    \item The \code{\link[biomaRt]{listMarts}}, \code{\link[biomaRt]{useMart}},
-          and \code{\link[biomaRt]{listDatasets}} functions in the
-          \pkg{biomaRt} package.
+    \item \code{\link{makeOrganismDbFromTxDb}}, the recommended
+          replacement.
 
     \item The \link{OrganismDb} class.
   }
 }
 
 \examples{
+## makeOrganismDbFromBiomart() is deprecated: examples are not run.
+\dontrun{
 ## Discover which datasets are available in the "ensembl" BioMart
 ## database:
 library(biomaRt)
@@ -155,5 +169,5 @@ if (interactive()) {
       host="https://useast.ensembl.org"
   )
 }
-
+}
 }
