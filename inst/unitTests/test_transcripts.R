@@ -1,12 +1,10 @@
 require("Homo.sapiens")
 
-## TODO: to speed up unit tests I need some small pieces of annotation
-## for testing a small subset of granges and the matching metadata
-## Ideally I want a Homo.sapiens package that uses the small subset DB
-## from GenomicFeatures.  Perhaps a "mini-me" package for testing? -
-## but making this is a bit of a project.
-
-x <- Homo.sapiens
+## Range-based tests use a small OrganismDb (same graph as Homo.sapiens,
+## but a TxDb holding only a few dozen genes): whole-genome range queries
+## against the full Homo.sapiens TxDb need several GB of RAM.
+source(system.file("unitTests", "miniOrganismDb.R", package="OrganismDbi"))
+x <- .miniOrganismDb()
 txdb <- OrganismDbi:::.getTxDb(x)
 
 
@@ -38,43 +36,38 @@ test_combineMetadata <- function(){
 }
 
 
-## These tests are slow so I will need a smaller thing to test with...
 test_transcripts <- function(){
-    library(Homo.sapiens); h = Homo.sapiens; cols = c("TXNAME","SYMBOL")
-    res <- transcripts(h, columns=cols)
+    cols = c("TXNAME","SYMBOL")
+    res <- transcripts(x, columns=cols)
     checkTrue(class(res) == "GRanges")
-    checkTrue(length(res) > 80000)
+    checkTrue(length(res) > 100)
     checkTrue(all(colnames(mcols(res)) %in%
                   c("TXNAME","SYMBOL")))
 }
 
 test_exons <- function(){
-    library(Homo.sapiens); h = Homo.sapiens; cols = c("TXCHROM","REFSEQ")
-    res <- exons(h, columns=cols)
+    cols = c("TXCHROM","REFSEQ")
+    res <- exons(x, columns=cols)
     checkTrue(class(res) == "GRanges")
-    checkTrue(length(res) > 200000)
+    checkTrue(length(res) > 100)
     checkTrue(all(colnames(mcols(res)) %in%
                   c("TXCHROM","REFSEQ")))
 }
 
 test_cds <- function(){
-    library(Homo.sapiens); h = Homo.sapiens; cols = c("GENENAME","SYMBOL")
-    res <- cds(h, columns=cols)
+    cols = c("GENENAME","SYMBOL")
+    res <- cds(x, columns=cols)
     checkTrue(class(res) == "GRanges")
-    checkTrue(length(res) > 200000)
+    checkTrue(length(res) > 100)
     checkTrue(all(colnames(mcols(res)) %in%
                   c("GENENAME","SYMBOL")))
 }
 
-
-
-
-
 test_transcriptsBy <- function(){
-    library(Homo.sapiens);h=Homo.sapiens;by="gene";cols = c("GENENAME","SYMBOL")
-    res <- transcriptsBy(h, by="gene", cols)    
+    cols = c("GENENAME","SYMBOL")
+    res <- transcriptsBy(x, by="gene", cols)
     checkTrue(class(res) == "CompressedGRangesList")
-    checkTrue(length(res) > 20000)
+    checkTrue(length(res) > 10)
     ## check inner mcols
     checkTrue(all(colnames(mcols(res[[1]])) %in%
                   c("tx_name","GENENAME","SYMBOL")))
@@ -84,38 +77,35 @@ test_transcriptsBy <- function(){
 
     ## extra check for case where we only have one field.
     cols = c("SYMBOL")
-    res2 <- transcriptsBy(h, by="gene", cols)
-    checkTrue(class(res) == "CompressedGRangesList")
-    checkTrue(length(res) > 20000)
+    res2 <- transcriptsBy(x, by="gene", cols)
+    checkTrue(class(res2) == "CompressedGRangesList")
+    checkTrue(length(res2) > 10)
     ## check inner mcols
     checkTrue(all(colnames(mcols(res2[[1]])) %in%
                   c("tx_name","SYMBOL")))
     ## outer mcols
     checkTrue(all(colnames(mcols(res2)) %in%
                   c("GENEID","SYMBOL")))
-    ## 
 }
 
 test_exonsBy <- function(){
-    library(Homo.sapiens);h=Homo.sapiens;by="gene";cols = c("GENENAME","SYMBOL")
-    res <- exonsBy(h, by="gene", cols)
+    cols = c("GENENAME","SYMBOL")
+    res <- exonsBy(x, by="gene", cols)
     ## TODO: look more closely at this one.  The metadata looks off...
     checkTrue(class(res) == "CompressedGRangesList")
-    checkTrue(length(res) > 20000) 
+    checkTrue(length(res) > 10)
     checkTrue(all(colnames(mcols(res)) %in%
                   c("GENENAME","SYMBOL")))
 }
 
 test_cdsBy <- function(){
-    library(Homo.sapiens);h=Homo.sapiens;by="gene";cols = c("GENENAME","SYMBOL")
-    res <- cdsBy(h, by="gene", cols)
+    cols = c("GENENAME","SYMBOL")
+    res <- cdsBy(x, by="gene", cols)
     checkTrue(class(res) == "CompressedGRangesList")
-    checkTrue(length(res) > 19000)
+    checkTrue(length(res) > 10)
     checkTrue(all(colnames(mcols(res)) %in%
                   c("GENENAME","SYMBOL")))
 }
-
-
 
 
 #################
@@ -123,16 +113,16 @@ test_cdsBy <- function(){
 ## other column values that were used for "joining" data together.
 
 test_rangeMethods_for_JoinFailures <- function(){
-    library(Homo.sapiens);h<-Homo.sapiens; cols<-"TXID"    
-    res <- transcripts(h, columns=cols)
+    cols<-"TXID"
+    res <- transcripts(x, columns=cols)
     checkTrue(names(mcols(res))=="TXID")
     checkTrue(class(res) == "GRanges")
-    checkTrue(length(res) > 10000)  ## large
-    
-    res <- transcriptsBy(h, by="gene", columns=cols)
+    checkTrue(length(res) > 100)
+
+    res <- transcriptsBy(x, by="gene", columns=cols)
     checkTrue("TXID" %in% names(mcols(res[[1]])))
     checkTrue(class(res) == "CompressedGRangesList")
-    checkTrue(length(res) > 10000)  ## large
+    checkTrue(length(res) > 10)
 }
 
 

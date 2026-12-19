@@ -1,5 +1,9 @@
 require("Homo.sapiens")
-x <- Homo.sapiens
+## Use a small OrganismDb (same graph as Homo.sapiens, TxDb limited to a
+## few dozen genes): wrappers such as extractTranscriptSeqs() or asGFF()
+## on the full Homo.sapiens TxDb need several GB of RAM.
+source(system.file("unitTests", "miniOrganismDb.R", package="OrganismDbi"))
+x <- .miniOrganismDb()
 
 ################################################################################
 ## VERY simple minded tests for VERY simple wrapper funs

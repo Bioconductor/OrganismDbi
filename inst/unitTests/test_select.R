@@ -8,6 +8,11 @@ x <- Homo.sapiens
 ## debug(OrganismDbi:::.mergeSelectResults)
 require("Rattus.norvegicus") 
 r <- Rattus.norvegicus 
+## small OrganismDb (TxDb limited to a few dozen genes) for the
+## range-based tests below: they would otherwise extract ranges for the
+## whole Homo.sapiens TxDb, which takes several GB of RAM.
+source(system.file("unitTests", "miniOrganismDb.R", package="OrganismDbi"))
+m <- .miniOrganismDb()
 
 test_keytypes <- function(){
   res <- OrganismDbi:::.keytypes(x)
@@ -375,14 +380,14 @@ test_dbconn_and_dbfile <- function(){
 
 
 test_selectByRanges <- function(){
-    ranges <-  GRanges(seqnames=Rle(c('chr11'), c(2)),IRanges(start=c(107899550, 108025550), end=c(108291889, 108050000)), strand='+', seqinfo=seqinfo(Homo.sapiens))
+    ranges <-  GRanges(seqnames=Rle(c('chr11'), c(2)),IRanges(start=c(107899550, 108025550), end=c(108291889, 108050000)), strand='+', seqinfo=seqinfo(m))
     
-    res <- selectByRanges(x, ranges, 'SYMBOL', 'tx')
+    res <- selectByRanges(m, ranges, 'SYMBOL', 'tx')
     checkTrue(length(res) > 2)
     checkTrue('ACAT1' %in% res$SYMBOL[[1]])
     checkTrue(class(res)=="GRanges")
 
-    res2 <- selectByRanges(Homo.sapiens, ranges, c('SYMBOL','PATH'), '5utr')
+    res2 <- selectByRanges(m, ranges, c('SYMBOL','PATH'), '5utr')
     checkTrue(length(res2) > 1)
     checkTrue('ACAT1' %in% res2$SYMBOL[[1]])
     checkTrue('04110' %in% res2$PATH[[2]])
@@ -393,7 +398,7 @@ test_selectByRanges <- function(){
 
 test_selectRangesById <- function(){
     ## notice one of my keys is 'bad' (but things still work)
-    res <- selectRangesById(x, c('bob','A1BG'), columns='SYMBOL',
+    res <- selectRangesById(m, c('bob','A1BG'), columns='SYMBOL',
                             keytype='SYMBOL')
     checkTrue(length(res[[1]]) > 1)
     checkTrue('A1BG' %in% res[[1]]$SYMBOL[[1]])
@@ -401,8 +406,8 @@ test_selectRangesById <- function(){
     checkTrue(class(res[[1]])=="GRanges")
     
     ##In the case of bad keys it should still work, but some will be filtered
-    symbols <- keys(x, 'SYMBOL')[1:10]
-    res2 <- selectRangesById(x,keys=symbols,keytype='SYMBOL')
+    symbols <- keys(m, 'SYMBOL')[1:10]
+    res2 <- selectRangesById(m,keys=symbols,keytype='SYMBOL')
     checkTrue(class(res2[[1]])=="GRanges")
     checkTrue('A1BG' %in% names(res2))
 }

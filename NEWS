@@ -1,3 +1,19 @@
+CHANGES IN VERSION 1.56.2
+------------------------
+
+BUG FIXES
+
+    o (v. 1.56.2) Range-based unit tests (transcripts, exons, cds, the
+      *By methods, the TxDb wrapper methods such as
+      extractTranscriptSeqs() and asGFF(), selectByRanges() and
+      selectRangesById()) now run against a small OrganismDb built at
+      test time from a few dozen genes of Homo.sapiens
+      (inst/unitTests/miniOrganismDb.R). Whole-genome queries against the
+      current Homo.sapiens TxDb needed up to 9 GB of RAM, and the test
+      run was killed on build machines. Every unit test now peaks at
+      about 1.2 GB.
+
+
 CHANGES IN VERSION 1.56.1
 ------------------------
 
